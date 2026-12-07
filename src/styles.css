@@ -1,0 +1,157 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — "audit desk": dense, light, professional B2B review tool.
+ * Neutral warm-grey surfaces, deep ink navy primary, restrained severity hues.
+ * All colors are oklch tokens; components must never hardcode colors.
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-critical: var(--critical);
+  --color-critical-surface: var(--critical-surface);
+  --color-high: var(--high);
+  --color-high-surface: var(--high-surface);
+  --color-medium: var(--medium);
+  --color-medium-surface: var(--medium-surface);
+  --color-low: var(--low);
+  --color-low-surface: var(--low-surface);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+
+  --color-chart-1: var(--critical);
+  --color-chart-2: var(--high);
+  --color-chart-3: var(--medium);
+  --color-chart-4: var(--low);
+  --color-chart-5: var(--primary);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.21 0.02 258);
+  --surface: oklch(1 0 0);
+  --surface-foreground: oklch(0.21 0.02 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 258);
+
+  --primary: oklch(0.34 0.055 252);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.955 0.004 258);
+  --secondary-foreground: oklch(0.3 0.02 258);
+  --muted: oklch(0.962 0.003 258);
+  --muted-foreground: oklch(0.52 0.015 258);
+  --accent: oklch(0.94 0.02 232);
+  --accent-foreground: oklch(0.31 0.05 248);
+  --destructive: oklch(0.51 0.16 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.915 0.005 258);
+  --border-strong: oklch(0.85 0.008 258);
+  --input: oklch(0.9 0.006 258);
+  --ring: oklch(0.55 0.06 248);
+
+  --critical: oklch(0.48 0.17 22);
+  --critical-surface: oklch(0.96 0.03 24);
+  --high: oklch(0.58 0.13 52);
+  --high-surface: oklch(0.965 0.035 72);
+  --medium: oklch(0.58 0.09 92);
+  --medium-surface: oklch(0.965 0.035 100);
+  --low: oklch(0.52 0.045 248);
+  --low-surface: oklch(0.955 0.012 248);
+  --success: oklch(0.5 0.1 158);
+  --success-surface: oklch(0.955 0.03 160);
+
+  --sidebar: oklch(0.975 0.003 258);
+  --sidebar-foreground: oklch(0.3 0.018 258);
+  --sidebar-accent: oklch(0.93 0.015 245);
+  --sidebar-accent-foreground: oklch(0.28 0.045 250);
+  --sidebar-border: oklch(0.91 0.005 258);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-feature-settings: "cv05", "ss01";
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.012em;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+@utility panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@utility label-caps {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
